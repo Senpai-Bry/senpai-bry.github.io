@@ -32,7 +32,9 @@
       <defs>
         <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1d0b45"/><stop offset=".55" stop-color="#6a2bd9"/><stop offset="1" stop-color="#d9489b"/></linearGradient>
         <pattern id="lights" width="26" height="30" patternUnits="userSpaceOnUse"><path d="M5 6h7v9H5z" fill="#ffc7e6"/><path d="M18 19h5v6h-5z" fill="#8f5ce0"/></pattern>
-        <pattern id="drops" width="50" height="120" patternUnits="userSpaceOnUse"><path d="M34 8l-6 30M10 68l-6 30" stroke="#e9d5ff" stroke-width="1.500" opacity=".45"/></pattern>
+        <!-- Rain: each tile is 240 wide and 1200 tall. style.css slides it by exactly one tile, so the loop has no jump. -->
+        <pattern id="rain-far" width="240" height="1200" patternUnits="userSpaceOnUse"><path d="M46 5l-5 26M20 25l-5 26M145 40l-5 26M157 60l-5 26M137 79l-5 26M30 101l-5 26M25 124l-5 26M149 140l-5 26M219 163l-5 26M65 184l-5 26M157 205l-5 26M155 230l-5 26M20 243l-5 26M19 269l-5 26M42 282l-5 26M44 298l-5 26M154 321l-5 26M216 337l-5 26M34 362l-5 26M171 380l-5 26M32 394l-5 26M24 419l-5 26M166 439l-5 26M182 453l-5 26M206 477l-5 26M157 494l-5 26M100 523l-5 26M211 532l-5 26M207 550l-5 26M155 571l-5 26M134 591l-5 26M194 620l-5 26M163 633l-5 26M38 661l-5 26M50 673l-5 26M46 696l-5 26M115 719l-5 26M179 724l-5 26M150 744l-5 26M232 772l-5 26M95 795l-5 26M160 813l-5 26M212 829l-5 26M223 848l-5 26M77 862l-5 26M178 887l-5 26M195 901l-5 26M173 930l-5 26M182 948l-5 26M80 971l-5 26M235 989l-5 26M13 1008l-5 26M98 1032l-5 26M37 1039l-5 26M63 1064l-5 26M41 1088l-5 26M109 1107l-5 26M231 1121l-5 26M50 1142l-5 26M148 1161l-5 26" stroke="#d9c2ff" stroke-width="1.200" opacity=".35"/></pattern>
+        <pattern id="rain-near" width="240" height="1200" patternUnits="userSpaceOnUse"><path d="M47 7l-9 46M233 56l-9 46M192 82l-9 46M103 113l-9 46M109 154l-9 46M50 195l-9 46M50 205l-9 46M71 243l-9 46M224 271l-9 46M79 321l-9 46M49 347l-9 46M106 384l-9 46M93 423l-9 46M188 467l-9 46M170 498l-9 46M201 526l-9 46M234 544l-9 46M235 598l-9 46M155 629l-9 46M114 655l-9 46M135 689l-9 46M27 729l-9 46M65 751l-9 46M40 792l-9 46M25 823l-9 46M157 851l-9 46M37 886l-9 46M169 942l-9 46M235 951l-9 46M108 989l-9 46M76 1022l-9 46M166 1078l-9 46M43 1096l-9 46M136 1123l-9 46" stroke="#f3e8ff" stroke-width="1.800" opacity=".5"/></pattern>
         <!-- One strip of buildings. It is drawn twice so it can loop. -->
         <path id="far" d="M0 700V430h80v-70h60v90h70V330h26v-40h12v40h34v140h90v-80h84v50h60V350h76v130h90v-60h56v-50h16v50h44v90h96V390h84v110h80V420h90v60h52v220z"/>
         <path id="near" d="M0 700V560h110v-90h110v110h80v-50l70-34 70 34v50h110V440h92v130h120v-50h110v50h80V480h104v90h100v-40h44v170z"/>
@@ -53,10 +55,13 @@
         <path d="M43 71h14" stroke="#c98560" stroke-width="2" stroke-linecap="round"/>
         <path class="visor" d="M29 46h42l-4 12H54l-4-4-4 4H33z" fill="#8ff3ff"/><path d="M34 49h14l-3 3H35z" fill="#fff" opacity=".7"/>
         <path d="M20 52C18 24 32 11 50 11s32 13 30 41" fill="none" stroke="#fbf5ff" stroke-width="4.500"/>
-        <rect x="13" y="46" width="12" height="23" rx="6" fill="#fbf5ff"/><rect x="75" y="46" width="12" height="23" rx="6" fill="#d5c4ee"/>
+        <rect x="13" y="46" width="12" height="23" rx="6" fill="#fbf5ff"/><rect x="75" y="46" width="12" height="23" rx="6" fill="#fbf5ff"/>
+        <!-- Soft shadow down the right edge of each headphone cup -->
+        <g fill="#c9b3e8"><path d="M19 46a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6c2-2 3-5 3-11.500S21 48 19 46z"/><path d="M81 46a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6c2-2 3-5 3-11.500S83 48 81 46z"/></g>
         <path d="M40 84l-3 18M60 84l3 18" stroke="#ff7ac0" stroke-width="1.500" stroke-linecap="round"/>
       </g>
-      <path class="rain" fill="url(#drops)" d="M-50 -130h1300v960H-50z"/>
+      <path class="rain slow" fill="url(#rain-far)" d="M0 -1200h1440v1900H0z"/>
+      <path class="rain" fill="url(#rain-near)" d="M0 -1200h1440v1900H0z"/>
     </svg>
 
     <div class="intro">
@@ -109,7 +114,7 @@
       <img src="images/q50-night.jpg" width="1536" height="1024" alt="Anime drawing of Senpai_Bry driving his gray Infiniti Q50 through Tokyo at night" loading="lazy">
       <!-- The music player sits on top of the picture. Change the song here. -->
       <figcaption class="player">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0h100v100H0z" fill="#5a22bd"/><circle cx="50" cy="46" r="38" fill="#ff7ac0"/><path d="M8 110c2-24 18-32 42-32s40 8 42 32z" fill="#170b2e"/><path d="M22 60c-3-30 10-44 28-44s31 14 28 44c-2 16-12 26-28 26S24 76 22 60z" fill="#33186a"/><path d="M31 54c0-16 7-25 19-25s19 9 19 25-8 25-19 25-19-9-19-25z" fill="#a8663f"/><path d="M33 65c4 5 10 3 17 3s13 2 17-3c-2 9-8 15-17 15s-15-6-17-15z" fill="#2a1420"/><path d="M29 46h42l-4 12H54l-4-4-4 4H33z" fill="#8ff3ff"/><path d="M20 52C18 24 32 11 50 11s32 13 30 41" fill="none" stroke="#fbf5ff" stroke-width="5"/><rect x="13" y="46" width="13" height="23" rx="6" fill="#fbf5ff"/><rect x="74" y="46" width="13" height="23" rx="6" fill="#d5c4ee"/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0h100v100H0z" fill="#5a22bd"/><circle cx="50" cy="46" r="38" fill="#ff7ac0"/><path d="M8 110c2-24 18-32 42-32s40 8 42 32z" fill="#170b2e"/><path d="M22 60c-3-30 10-44 28-44s31 14 28 44c-2 16-12 26-28 26S24 76 22 60z" fill="#33186a"/><path d="M31 54c0-16 7-25 19-25s19 9 19 25-8 25-19 25-19-9-19-25z" fill="#a8663f"/><path d="M33 65c4 5 10 3 17 3s13 2 17-3c-2 9-8 15-17 15s-15-6-17-15z" fill="#2a1420"/><path d="M29 46h42l-4 12H54l-4-4-4 4H33z" fill="#8ff3ff"/><path d="M20 52C18 24 32 11 50 11s32 13 30 41" fill="none" stroke="#fbf5ff" stroke-width="5"/><rect x="13" y="46" width="13" height="23" rx="6" fill="#fbf5ff"/><rect x="74" y="46" width="13" height="23" rx="6" fill="#fbf5ff"/></svg>
         <span><strong>Old Dog</strong>J. Cole, Petey Pablo</span>
         <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </figcaption>
