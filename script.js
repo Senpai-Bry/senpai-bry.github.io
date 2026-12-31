@@ -6,19 +6,20 @@
 // ----- 1. YOUR SCHEDULE -----
 // This is the only part to edit when your stream times change.
 // Hours use the 24-hour clock in Eastern time: 8 is 8 AM, 14 is 2 PM, 19 is 7 PM.
-const evening = { name: "Evening Stream", start: 19, end: 22 };
+const main    = { name: "Main Stream",    start: 14, end: 17 };
 const weekend = { name: "Weekend Event",  start: 14, end: 17 };
+const evening = { name: "Evening Stream", start: 19, end: 22 };
 
 // The week starts on Sunday because JavaScript counts days that way.
 // Empty brackets mean a day off. To add a stream, put its name inside.
 const schedule = [
   { day: "Sunday",    streams: [] },
   { day: "Monday",    streams: [] },
-  { day: "Tuesday",   streams: [evening] },
+  { day: "Tuesday",   streams: [main, evening] },
   { day: "Wednesday", streams: [] },
-  { day: "Thursday",  streams: [evening] },
+  { day: "Thursday",  streams: [main, evening] },
   { day: "Friday",    streams: [] },
-  { day: "Saturday",  streams: [weekend] },
+  { day: "Saturday",  streams: [weekend, evening] },
 ];
 
 // ----- 2. SMALL HELPERS -----
