@@ -99,7 +99,9 @@ h1 { font-size: clamp(42px, 6.500vw, 76px); }
 #games { background: var(--purple); }
 #games > h2 { text-align: center; }
 #games svg { overflow: visible; }
-.games { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 40px; }
+/* Four per row. A short last row sits in the middle. */
+.games { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 28px; margin-top: 40px; }
+.games article { width: calc((100% - 84px) / 4); }
 .games article { text-align: center; }
 .games svg { display: block; width: 92px; height: 92px; margin: 0 auto 18px; }
 .games p { margin: 8px auto 0; max-width: 30ch; }
@@ -154,7 +156,7 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
    "max-width: 960px" means: only use these rules on screens 960px or narrower. */
 @media (max-width: 960px) {
   #week { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-  .games { grid-template-columns: 1fr 1fr; }
+  .games article { width: calc(50% - 14px); }
   .links { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   #about, #music { grid-template-columns: 1fr; }
 }
@@ -176,7 +178,10 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
   #game { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 440px) {
-  .games { grid-template-columns: 1fr; }
+  .games { gap: 36px 16px; }
+  .games article { width: calc(50% - 8px); }
+  .games h3 { font-size: 18px; }
+  .games p { font-size: 15px; }
 }
 
 /* Turn motion off for people whose device asks for less of it */
