@@ -95,6 +95,14 @@ h1 { font-size: clamp(42px, 6.500vw, 76px); }
 .day.today { background: var(--purple); color: var(--white); }   /* script.js adds "today" */
 .day.today p { border-color: #8a5be0; }
 
+/* ===== WATCH ===== */
+#player { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 640px; margin-top: 32px; border: 0; border-radius: 18px; background: #0d0520; }
+.clips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
+.clips button { padding: 14px 16px; border-radius: 12px; background: #2f1a5e; color: var(--white); text-align: left; font-size: 15px; }
+.clips strong { display: block; font-size: 17px; }
+.clips button:hover { background: var(--purple); }
+.clips button[aria-pressed="true"] { background: var(--pink); color: var(--night); }
+
 /* ===== GAMES ===== */
 #games { background: var(--purple); }
 #games > h2 { text-align: center; }
@@ -105,6 +113,40 @@ h1 { font-size: clamp(42px, 6.500vw, 76px); }
 .games article { text-align: center; }
 .games svg { display: block; width: 92px; height: 92px; margin: 0 auto 18px; }
 .games p { margin: 8px auto 0; max-width: 30ch; }
+
+/* ===== GAME ===== */
+#play { background: var(--blush); color: var(--night); text-align: center; }
+#play > h2 { max-width: none; }
+#play > p { margin-block: 12px 28px; max-width: 60ch; }
+.screen { position: relative; border-radius: 18px; overflow: hidden; border: 6px solid var(--night); background: var(--night); }
+#game { display: block; width: 100%; aspect-ratio: 20 / 9; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#game:focus-visible { outline: none; }
+#game-menu { position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-content: center; padding: 12px; background: rgba(23, 11, 46, .72); color: var(--white); }
+#game-menu[hidden], #game-menu [hidden] { display: none; }
+#game-menu h3 { width: 100%; font-size: clamp(26px, 4vw, 44px); }
+#game-menu p { width: 100%; max-width: none; margin-bottom: 6px; }
+button { border: 0; font-family: inherit; cursor: pointer; }
+.button.second { background: var(--purple); color: var(--white); }
+.button.second:hover { background: var(--white); color: var(--night); }
+.intro .button { margin: 0 6px 8px 0; }
+.intro .second { background: var(--white); color: var(--night); }
+.intro .second:hover { background: var(--pink); }
+/* Round arcade buttons, only on touch screens */
+.pads { display: none; justify-content: space-between; margin-top: 18px; padding-inline: 10px; }
+.pads button { -webkit-tap-highlight-color: transparent; width: 118px; height: 118px; border-radius: 50%; color: var(--night); font-size: 20px; font-weight: 700; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#game-slash { background: #8ff3ff; box-shadow: 0 8px 0 #3aa9b8; }
+#game-jump { background: var(--pink); box-shadow: 0 8px 0 #b83c7f; }
+.pads button:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--night); }
+.how { margin-top: 40px; font-size: 26px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; text-align: left; }
+.steps li { padding: 18px; border-radius: 14px; background: #fff; font-size: 16px; line-height: 1.45; }
+.steps strong { display: block; font: 400 20px/1.2 "Dela Gothic One", sans-serif; }
+.steps span { display: block; margin: 8px 0; font-weight: 700; }
+.steps b { padding: 2px 10px; border-radius: 6px; background: var(--night); color: var(--white); }
+.steps .on-touch { display: none; }
+#play .keys { margin: 16px auto 0; }
+/* "coarse" means a finger instead of a mouse, so phones see the touch directions */
+@media (pointer: coarse) { .pads { display: flex; } .steps .on-touch { display: block; } .steps .on-keys { display: none; } }
 
 /* ===== ABOUT ===== */
 #about { display: grid; grid-template-columns: 1.300fr 1fr; gap: 20px 56px; padding-inline: max(5vw, 18px, (100vw - 1160px) / 2); }
@@ -133,7 +175,8 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
 @media (max-width: 960px) {
   #week { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .games article { width: calc(50% - 14px); }
-  .links { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .links, .clips { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .steps { grid-template-columns: 1fr 1fr; }
   #about, #music { grid-template-columns: 1fr; }
 }
 @media (max-width: 1100px) {
@@ -143,6 +186,9 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
   .intro { width: 100%; padding: 28px max(5vw, 18px) 36px; background: var(--night); }
   .next { background: var(--purple); }
 }
+@media (max-width: 780px) {
+  nav .extra { display: none; }   /* fewer menu links when space is tight */
+}
 @media (max-width: 520px) {
   /* Phone: the logo is the home button, so the word "Home" is hidden to save room */
   nav { gap: 0; padding-inline: 12px; }
@@ -150,11 +196,15 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
   nav .home { display: none; }
   nav .logo img { width: 36px; height: 36px; }
 }
+@media (max-width: 600px) {
+  #game { aspect-ratio: 4 / 3; }
+}
 @media (max-width: 440px) {
   .games { gap: 36px 16px; }
   .games article { width: calc(50% - 8px); }
   .games h3 { font-size: 18px; }
   .games p { font-size: 15px; }
+  .steps { grid-template-columns: 1fr; }
 }
 
 /* Turn motion off for people whose device asks for less of it */
