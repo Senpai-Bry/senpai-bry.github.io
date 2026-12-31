@@ -119,6 +119,12 @@ figure { position: relative; grid-row: span 2; align-self: center; margin-block:
 #about h2 { align-self: end; font-size: clamp(30px, 3.600vw, 44px); }
 #about p + p { margin-top: 16px; }
 
+/* ===== MUSIC ===== */
+#music { display: grid; grid-template-columns: 1fr 1.300fr; gap: 28px 56px; align-items: center; background: var(--purple); padding-inline: max(5vw, 18px, (100vw - 1160px) / 2); }
+#music > * { margin-inline: 0; }
+#music p { margin: 14px 0 24px; }
+#music iframe { width: 100%; border: 0; border-radius: 14px; background: var(--night); }
+
 /* ===== LINKS ===== */
 #links { background: var(--pink); color: var(--night); }
 .links { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 36px; }
@@ -134,7 +140,7 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
   #week { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .games { grid-template-columns: 1fr 1fr; }
   .links { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-  #about { grid-template-columns: 1fr; }
+  #about, #music { grid-template-columns: 1fr; }
 }
 @media (max-width: 1100px) {
   /* Tablet and phone: picture on top, words below on a solid panel */
