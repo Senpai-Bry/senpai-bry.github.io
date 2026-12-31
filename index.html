@@ -11,7 +11,7 @@
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <!-- style.css controls how everything looks.
        After you change it, raise the number after ?v= so browsers load the new version. -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -32,6 +32,9 @@
     <svg class="scene" viewBox="-1200 0 2400 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1d0b45"/><stop offset=".55" stop-color="#6a2bd9"/><stop offset="1" stop-color="#d9489b"/></linearGradient>
+        <radialGradient id="glow"><stop offset=".45" stop-color="#ff8fcb" stop-opacity=".75"/><stop offset=".7" stop-color="#ff7ac0" stop-opacity=".22"/><stop offset="1" stop-color="#ff7ac0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moon" cx=".35" cy=".35" r=".8"><stop stop-color="#fff6fb"/><stop offset=".5" stop-color="#ffd0e8"/><stop offset="1" stop-color="#ff86c4"/></radialGradient>
+        <clipPath id="moon-edge"><circle r="168"/></clipPath>
         <pattern id="lights" width="26" height="30" patternUnits="userSpaceOnUse"><path d="M5 6h7v9H5z" fill="#ffc7e6"/><path d="M18 19h5v6h-5z" fill="#8f5ce0"/></pattern>
         <!-- Rain: each tile is 240 wide and 1200 tall. style.css slides it by exactly one tile, so the loop has no jump. -->
         <pattern id="rain-far" width="240" height="1200" patternUnits="userSpaceOnUse"><path d="M46 5l-5 26M20 25l-5 26M145 40l-5 26M157 60l-5 26M137 79l-5 26M30 101l-5 26M25 124l-5 26M149 140l-5 26M219 163l-5 26M65 184l-5 26M157 205l-5 26M155 230l-5 26M20 243l-5 26M19 269l-5 26M42 282l-5 26M44 298l-5 26M154 321l-5 26M216 337l-5 26M34 362l-5 26M171 380l-5 26M32 394l-5 26M24 419l-5 26M166 439l-5 26M182 453l-5 26M206 477l-5 26M157 494l-5 26M100 523l-5 26M211 532l-5 26M207 550l-5 26M155 571l-5 26M134 591l-5 26M194 620l-5 26M163 633l-5 26M38 661l-5 26M50 673l-5 26M46 696l-5 26M115 719l-5 26M179 724l-5 26M150 744l-5 26M232 772l-5 26M95 795l-5 26M160 813l-5 26M212 829l-5 26M223 848l-5 26M77 862l-5 26M178 887l-5 26M195 901l-5 26M173 930l-5 26M182 948l-5 26M80 971l-5 26M235 989l-5 26M13 1008l-5 26M98 1032l-5 26M37 1039l-5 26M63 1064l-5 26M41 1088l-5 26M109 1107l-5 26M231 1121l-5 26M50 1142l-5 26M148 1161l-5 26" stroke="#d9c2ff" stroke-width="1.200" opacity=".35"/></pattern>
@@ -41,9 +44,22 @@
         <path id="near" d="M0 700V560h110v-90h110v110h80v-50l70-34 70 34v50h110V440h92v130h120v-50h110v50h80V480h104v90h100v-40h44v170z"/>
       </defs>
       <path fill="url(#sky)" d="M-1200 0h2400v700h-2400z"/>
-      <!-- The moon. cx and cy set where it sits, r sets how big it is. -->
-      <circle cx="1118" cy="196" r="56" fill="#ffd3ea"/>
-      <circle cx="1100" cy="178" r="10" fill="#f7bcdc"/><circle cx="1138" cy="190" r="7" fill="#f7bcdc"/><circle cx="1112" cy="220" r="8" fill="#f7bcdc"/>
+      <!-- The moon. To move it all at once, change the two numbers in translate(). -->
+      <g transform="translate(1100 118)">
+        <circle r="330" fill="url(#glow)"/>
+        <circle r="168" fill="url(#moon)"/>
+        <g clip-path="url(#moon-edge)">
+          <!-- Dark plains -->
+          <path d="M-120-70c30-45 85-60 110-35s-5 50-30 60-20 45-55 40-50-30-25-65zM20 10c35-20 80-5 85 30s-35 55-65 45-50-55-20-75zM-70 70c25-12 55 0 55 22s-30 32-52 22-28-32-3-44z" fill="#e58fc4" opacity=".42"/>
+          <!-- Craters: a dark dip, then a bright rim -->
+          <g fill="#ef9fcb" opacity=".8"><circle cx="48" cy="-58" r="24"/><circle cx="-108" cy="26" r="17"/><circle cx="-22" cy="34" r="11"/><circle cx="58" cy="106" r="15"/><circle cx="-44" cy="118" r="9"/><circle cx="-66" cy="-34" r="7"/><circle cx="12" cy="82" r="6"/></g>
+          <g fill="none" stroke="#fff8fc" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M70-48a24 24 0 0 1-35 11M-94 36a17 17 0 0 1-24 4M-13 41a11 11 0 0 1-15 3M71 114a15 15 0 0 1-21 5"/></g>
+          <!-- Shadow on the far side -->
+          <path d="M60-190c90 60 110 250-10 370h200v-370z" fill="#a03fb0" opacity=".28"/>
+        </g>
+        <!-- Clouds drifting across -->
+        <g class="cloud" fill="#3b1780"><path d="M-270-4h190c13 0 13 14 0 14h70c13 0 13 13 0 13h-180c-13 0-13-13 0-13h-80c-13 0-13-14 0-14z" opacity=".85"/><path d="M-60 52h170c12 0 12 12 0 12h-46c12 0 12 11 0 11h-110c-12 0-12-11 0-11h-14c-12 0-12-12 0-12z" opacity=".6"/></g>
+      </g>
       <g class="far" fill="#4a1f8f"><use href="#far" x="-1200"/><use href="#far"/><use href="#far" x="1200"/></g>
       <g class="near"><g fill="#220d49"><use href="#near" x="-1200"/><use href="#near"/><use href="#near" x="1200"/></g><g fill="url(#lights)" opacity=".7"><use href="#near" x="-1200" y="14"/><use href="#near" y="14"/><use href="#near" x="1200" y="14"/></g></g>
       <!-- The hooded gamer -->

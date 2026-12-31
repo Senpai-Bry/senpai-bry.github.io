@@ -77,9 +77,11 @@ h1 { font-size: clamp(42px, 6.500vw, 76px); }
 .near { animation: slide 60s linear infinite; }
 .rain { animation: rain 2.600s linear infinite; }        /* bigger number = slower rain */
 .rain.slow { animation-duration: 4.700s; }
+.cloud { animation: drift 26s ease-in-out infinite alternate; }
 .visor { animation: glow 2.600s ease-in-out infinite; }
 @keyframes slide { to { transform: translateX(-1200px); } }
 @keyframes rain  { to { transform: translate(-240px, 1200px); } }
+@keyframes drift { from { transform: translateX(-50px); } to { transform: translateX(110px); } }
 @keyframes glow  { 50% { opacity: 0.55; } }
 
 /* ===== SCHEDULE ===== */
