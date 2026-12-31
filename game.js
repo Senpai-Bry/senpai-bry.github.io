@@ -94,6 +94,8 @@
     if (isBest) { best = score(); try { localStorage.setItem('bry-game-best', best); } catch {} }
     menu(isBest ? 'New Best!' : 'Wiped Out', `You scored ${score()}. Your best is ${best}.`, 'Run It Back');
     el('game-copy').hidden = false;
+    // After half a second, Space or Enter starts a new run
+    setTimeout(() => { if (state === 'over') el('game-start').focus({ preventScroll: true }); }, 500);
   }
   function menu(title, text, button) {
     el('game-title').textContent = title;
@@ -116,22 +118,39 @@
     if (state !== 'playing' || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if ([' ', 'arrowup', 'w'].includes(k)) { e.preventDefault(); if (!e.repeat) jump(); }
-    else if (['x', 'j', 'arrowright', 'd'].includes(k)) { e.preventDefault(); if (!e.repeat) slash(); }
+    else if (['f', 'j', 'x', 'arrowright', 'd'].includes(k)) { e.preventDefault(); if (!e.repeat) slash(); }
     else if (['escape', 'p'].includes(k)) pause();
   });
-  // Touch and mouse: left half jumps, right half slashes
+  // Mouse: click anywhere to slash. Touch: left half slashes, right half jumps, like the buttons.
   canvas.addEventListener('pointerdown', e => {
     if (state !== 'playing') return;
     e.preventDefault();
     const box = canvas.getBoundingClientRect();
-    e.clientX - box.left < box.width / 2 ? jump() : slash();
+    if (e.pointerType === 'mouse' || e.clientX - box.left < box.width / 2) slash(); else jump();
   });
+  // Controller: A (or Cross) jumps, X (or Square) slashes, Start pauses.
+  // Controllers don't send events, so we check the buttons on every frame.
+  let held = [];
+  function readPad() {
+    let pad = null;
+    try { pad = [...navigator.getGamepads()].find(Boolean); } catch {}
+    if (!pad) return;
+    const now = pad.buttons.map(b => b.pressed), fresh = i => now[i] && !held[i];
+    if (state === 'playing') {
+      if (fresh(0)) jump();
+      if (fresh(2) || fresh(5) || fresh(7)) slash();
+      if (fresh(9)) pause();
+    } else if (canvasOnScreen && (fresh(0) || fresh(9))) el('game-start').click();
+    held = now;
+  }
+  let canvasOnScreen = false;
+
   const press = (id, act) => el(id).addEventListener('pointerdown', e => { e.preventDefault(); act(); });
   press('game-jump', jump); press('game-slash', slash);
 
   // Pause by itself when you scroll away or switch tabs
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  new IntersectionObserver(list => { if (!list[0].isIntersecting) pause(); }, { threshold: 0.2 }).observe(canvas);
+  new IntersectionObserver(list => { canvasOnScreen = list[0].isIntersecting; if (!canvasOnScreen) pause(); }, { threshold: 0.2 }).observe(canvas);
 
   // ----- 5. MOVE EVERYTHING (dt is the time since the last step, in seconds) -----
   const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -285,6 +304,7 @@
   let before = 0, extra = 0;
   function loop(now) {
     const passed = Math.min((now - before) / 1000, 0.1); before = now;
+    readPad();
     if (state === 'playing') {
       extra += passed;
       // Small fixed steps keep the game the same speed on every screen

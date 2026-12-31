@@ -123,11 +123,15 @@ button { border: 0; font-family: inherit; cursor: pointer; }
 .intro .button { margin: 0 6px 8px 0; }
 .intro .second { background: var(--white); color: var(--night); }
 .intro .second:hover { background: var(--pink); }
-.pads { display: none; gap: 10px; margin-top: 12px; }
-.pads button { flex: 1; min-height: 76px; border-radius: 16px; background: var(--night); color: var(--white); font-size: 22px; font-weight: 700; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.pads button:active { background: var(--purple); }
+/* Round arcade buttons, only on touch screens */
+.pads { display: none; justify-content: space-between; margin-top: 18px; padding-inline: 10px; }
+.pads button { -webkit-tap-highlight-color: transparent; width: 118px; height: 118px; border-radius: 50%; color: var(--night); font-size: 20px; font-weight: 700; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#game-slash { background: #8ff3ff; box-shadow: 0 8px 0 #3aa9b8; }
+#game-jump { background: var(--pink); box-shadow: 0 8px 0 #b83c7f; }
+.pads button:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--night); }
 #play .keys { margin-bottom: 0; margin-top: 18px; }
-.keys b { display: inline-block; margin-left: 14px; padding: 2px 10px; border-radius: 6px; background: var(--night); color: var(--white); }
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+.keys b { display: inline-block; padding: 2px 10px; border-radius: 6px; background: var(--night); color: var(--white); }
 @media (pointer: coarse) { .pads { display: flex; } #play .keys { display: none; } }
 
 /* ===== ABOUT ===== */
