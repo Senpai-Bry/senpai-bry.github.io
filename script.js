@@ -22,6 +22,12 @@ const schedule = [
   { day: "Saturday",  streams: [weekend, evening] },
 ];
 
+// One-day specials. On that date, these streams replace the regular ones.
+// Write the date as year-month-day. Old dates are ignored, so you can leave them here.
+const specials = {
+  "2026-12-31": [{ name: "New Year's Eve Stream", start: 7, end: 10 }],
+};
+
 // ----- 2. SMALL HELPERS -----
 
 // 14 becomes "2 PM"
@@ -34,11 +40,13 @@ function easternNow() {
   const parts = {};
   new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York", hourCycle: "h23",
-    weekday: "long", hour: "numeric", minute: "numeric", second: "numeric",
+    weekday: "long", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
   }).formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
 
   return {
     day: schedule.findIndex(d => d.day === parts.weekday),
+    // Today's date, plus any number of days, written like "2026-12-31"
+    dateIn: days => new Date(Date.UTC(parts.year, parts.month - 1, Number(parts.day) + days)).toISOString().slice(0, 10),
     seconds: parts.hour * 3600 + parts.minute * 60 + Number(parts.second),
   };
 }
@@ -61,10 +69,22 @@ function updateCountdown() {
   // Highlight today's card
   [...week.children].forEach(box => box.classList.toggle("today", box.dataset.day === schedule[now.day].day));
 
+  // Announce a special if one is coming up in the next week
+  let news = "";
+  for (let ahead = 0; ahead < 7 && !news; ahead++) {
+    const special = specials[now.dateIn(ahead)];
+    if (!special || (ahead === 0 && now.seconds >= special[special.length - 1].end * 3600)) continue;
+    const dayName = ahead === 0 ? "Today" : ahead === 1 ? "Tomorrow" : schedule[(now.day + ahead) % 7].day;
+    news = `${dayName} only: ${special.map(s => `${s.name}, ${niceHour(s.start)} to ${niceHour(s.end)}`).join(" and ")}. This replaces the regular streams that day.`;
+  }
+  const newsBox = document.getElementById("special");
+  newsBox.textContent = news;
+  newsBox.hidden = !news;
+
   // Look at today first, then each following day, until we find a stream
   for (let ahead = 0; ahead <= 7; ahead++) {
     const d = schedule[(now.day + ahead) % 7];
-    for (const s of d.streams) {
+    for (const s of specials[now.dateIn(ahead)] || d.streams) {
       const startsIn = ahead * DAY + s.start * 3600 - now.seconds;
       const endsIn   = ahead * DAY + s.end   * 3600 - now.seconds;
       if (endsIn <= 0) continue;            // already over, check the next one
