@@ -3,15 +3,25 @@
 <head>
   <meta charset="utf-8">
   <title>Senpai_Bry</title>
-  <meta name="claude:search" content="Homepage for the Twitch streamer Senpai_Bry, set in a rainy purple Neo-Tokyo night. Shows a countdown to the next stream, the weekly schedule, the games he plays, a short about section and his social links. A streamer website or link-in-bio page.">
+  <meta name="claude:search" content="Homepage for the Twitch streamer Senpai_Bry, set in a rainy purple Neo-Tokyo night. Has a countdown to the next stream, the weekly schedule, a Twitch player with clips, the games he plays, a playable endless runner called Rooftop Samurai, a music playlist and social links. A streamer website or link-in-bio page.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Senpai_Bry streams Apex Legends, Arma Reforger, Phantom Blade Zero and Fortnite on Twitch, every day of the week.">
+  <!-- What people see when the link is shared on Discord, Instagram, texts and so on -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://senpai-bry.github.io/">
+  <meta property="og:title" content="Senpai_Bry">
+  <meta property="og:description" content="Watch the stream, check the schedule and try to beat Senpai in Rooftop Samurai.">
+  <meta property="og:image" content="https://senpai-bry.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#5a22bd">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
   <!-- The small icon in the browser tab -->
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <!-- style.css controls how everything looks.
        After you change it, raise the number after ?v= so browsers load the new version. -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -20,6 +30,7 @@
     <a class="logo" href="#top" aria-label="Senpai_Bry home"><img src="images/logo.svg" width="44" height="44" alt=""></a>
     <a class="home" href="#top">Home</a>
     <a href="#schedule">Schedule</a>
+    <a class="extra" href="#watch">Watch</a>
     <a href="#games">Games</a>
     <a class="extra" href="#play">Play</a>
     <a href="#about">About</a>
@@ -104,6 +115,22 @@
     <div id="week"></div>
   </section>
 
+  <!-- ===== WATCH =====
+       The big screen is Twitch's own player. The buttons below it swap in a clip.
+       To add a clip: copy a button, then change data-clip to the last part of the clip's link. -->
+  <section id="watch">
+    <h2>Watch Senpai</h2>
+    <iframe id="player" title="Senpai_Bry on Twitch" loading="lazy" allowfullscreen
+      src="https://player.twitch.tv/?channel=senpai_bry&amp;parent=senpai-bry.github.io&amp;autoplay=false"></iframe>
+    <div class="clips">
+      <button aria-pressed="true" data-clip=""><strong>Live Channel</strong>Live when I'm on</button>
+      <button aria-pressed="false" data-clip="OptimisticFrigidNostrilNotATK-BAcElPDUlqeD0FlC"><strong>Bridge Brawl</strong>Phantom Blade Zero</button>
+      <button aria-pressed="false" data-clip="OriginalBrainyFalconPhilosoraptor-AYv42yZD6fhVA01I"><strong>Holding the Building</strong>Apex Legends</button>
+      <button aria-pressed="false" data-clip="RelentlessPrettiestMageBibleThump-xMNR45iLTdIKcLYU"><strong>First Blood</strong>Phantom Blade Zero</button>
+      <button aria-pressed="false" data-clip="StrangeVastChipmunkSSSsss-zzx884QzKya7u_h_"><strong>Clean Knock</strong>Apex Legends</button>
+    </div>
+  </section>
+
   <!-- ===== GAMES ===== To add a game, copy one <article> block and change the words -->
   <section id="games">
     <h2>What We Play</h2>
@@ -155,13 +182,20 @@
       <canvas id="game" tabindex="0" aria-label="Rooftop Samurai game. Space jumps, F or click slashes, P pauses."></canvas>
       <div id="game-menu">
         <h3 id="game-title">Ready?</h3>
-        <p id="game-text">Jump twice for a double jump.</p>
+        <p id="game-text">Jump the gaps. Slash the drones. Don't fall.</p>
         <button class="button" id="game-start">Start Running</button>
         <button class="button second" id="game-copy" hidden>Copy My Score</button>
       </div>
     </div>
     <div class="pads"><button id="game-slash">Slash</button><button id="game-jump">Jump</button></div>
-    <p class="keys"><span><b>Space</b> jump</span> <span><b>Click</b> or <b>F</b> slash</span> <span><b>P</b> pause</span> <span>Controller works too</span></p>
+    <h3 class="how">How to Play</h3>
+    <ol class="steps">
+      <li><strong>Jump</strong><span class="on-keys"><b>Space</b></span><span class="on-touch">Pink button</span>Clear the gaps and the gray vents. Press it again in the air for a second jump.</li>
+      <li><strong>Slash</strong><span class="on-keys"><b>Click</b> or <b>F</b></span><span class="on-touch">Blue button</span>Cut drones just before they reach you. Each one is worth 50.</li>
+      <li><strong>Grab</strong><span>Pink orbs</span>Run or jump through them for 10 points each.</li>
+      <li><strong>Survive</strong><span class="on-keys"><b>P</b> pauses</span><span class="on-touch">Scroll to pause</span>One hit or one fall ends the run, and it keeps getting faster.</li>
+    </ol>
+    <p class="keys">Playing with a controller? A jumps, X slashes.</p>
   </section>
 
   <!-- ===== ABOUT ===== -->
@@ -205,8 +239,8 @@
   <footer>Built by Senpai_Bry. Stay legendary.</footer>
 
   <!-- script.js runs the countdown and builds the schedule -->
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
   <!-- game.js is the Rooftop Samurai game -->
-  <script src="game.js?v=2"></script>
+  <script src="game.js?v=3"></script>
 </body>
 </html>

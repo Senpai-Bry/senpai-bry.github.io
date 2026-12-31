@@ -92,3 +92,18 @@ function show(label, clock, when) {
 
 updateCountdown();                    // run once right away
 setInterval(updateCountdown, 1000);   // then again every second
+
+// ----- 5. THE WATCH SECTION -----
+// Each button holds a clip's code. An empty code means "show the live channel".
+// Twitch asks every site to say its own address, which is the "parent" part.
+const player = document.getElementById("player");
+const clipButtons = document.querySelectorAll(".clips button");
+
+clipButtons.forEach(button => button.addEventListener("click", () => {
+  const clip = button.dataset.clip;
+  const parent = "parent=" + (location.hostname || "senpai-bry.github.io");
+  player.src = clip
+    ? `https://clips.twitch.tv/embed?clip=${clip}&${parent}&autoplay=true`
+    : `https://player.twitch.tv/?channel=senpai_bry&${parent}&autoplay=false`;
+  clipButtons.forEach(b => b.setAttribute("aria-pressed", b === button));
+}));
