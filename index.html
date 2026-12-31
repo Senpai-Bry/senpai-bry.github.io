@@ -11,7 +11,7 @@
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <!-- style.css controls how everything looks.
        After you change it, raise the number after ?v= so browsers load the new version. -->
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -21,6 +21,7 @@
     <a class="home" href="#top">Home</a>
     <a href="#schedule">Schedule</a>
     <a href="#games">Games</a>
+    <a class="extra" href="#play">Play</a>
     <a href="#about">About</a>
     <a href="#music">Music</a>
     <a href="#links">Links</a>
@@ -86,6 +87,7 @@
       <h1>Senpai_Bry</h1>
       <p>Gamer dad on Twitch. Apex drops, Arma missions and samurai fights with good people in chat. Pull up and get locked in.</p>
       <a class="button" href="https://www.twitch.tv/senpai_bry">Watch on Twitch</a>
+      <a class="button second" href="#play">Play My Game</a>
       <!-- script.js fills in these three lines -->
       <div class="next" id="next">
         <span id="next-label">Next stream</span>
@@ -133,6 +135,23 @@
     </div>
   </section>
 
+  <!-- ===== GAME ===== game.js runs everything inside the canvas -->
+  <section id="play">
+    <h2>Rooftop Samurai</h2>
+    <p>Run the Neo-Tokyo rooftops. Jump the gaps and vents, slash the drones, grab the orbs.</p>
+    <div class="screen">
+      <canvas id="game" tabindex="0" aria-label="Rooftop Samurai game. Space jumps, X slashes, P pauses."></canvas>
+      <div id="game-menu">
+        <h3 id="game-title">Ready?</h3>
+        <p id="game-text">Tap jump twice for a double jump.</p>
+        <button class="button" id="game-start">Start Running</button>
+        <button class="button second" id="game-copy" hidden>Copy My Score</button>
+      </div>
+    </div>
+    <div class="pads"><button id="game-jump">Jump</button><button id="game-slash">Slash</button></div>
+    <p class="keys"><b>Space</b> jump <b>X</b> slash <b>P</b> pause</p>
+  </section>
+
   <!-- ===== ABOUT ===== -->
   <section id="about">
     <!-- "alt" describes the picture for people who can't see it -->
@@ -175,5 +194,7 @@
 
   <!-- script.js runs the countdown and builds the schedule -->
   <script src="script.js?v=2"></script>
+  <!-- game.js is the Rooftop Samurai game -->
+  <script src="game.js?v=1"></script>
 </body>
 </html>

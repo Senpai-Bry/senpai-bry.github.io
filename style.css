@@ -104,6 +104,30 @@ h1 { font-size: clamp(42px, 6.500vw, 76px); }
 .games svg { display: block; width: 92px; height: 92px; margin: 0 auto 18px; }
 .games p { margin: 8px auto 0; max-width: 30ch; }
 
+/* ===== GAME ===== */
+#play { background: var(--blush); color: var(--night); text-align: center; }
+#play > h2 { max-width: none; }
+#play > p { margin-block: 12px 28px; max-width: 60ch; }
+.screen { position: relative; border-radius: 18px; overflow: hidden; border: 6px solid var(--night); background: var(--night); }
+#game { display: block; width: 100%; aspect-ratio: 20 / 9; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#game:focus-visible { outline: none; }
+#game-menu { position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-content: center; padding: 12px; background: rgba(23, 11, 46, .72); color: var(--white); }
+#game-menu[hidden], #game-menu [hidden] { display: none; }
+#game-menu h3 { width: 100%; font-size: clamp(26px, 4vw, 44px); }
+#game-menu p { width: 100%; max-width: none; margin-bottom: 6px; }
+button { border: 0; font-family: inherit; cursor: pointer; }
+.button.second { background: var(--purple); color: var(--white); }
+.button.second:hover { background: var(--white); color: var(--night); }
+.intro .button { margin: 0 6px 8px 0; }
+.intro .second { background: var(--white); color: var(--night); }
+.intro .second:hover { background: var(--pink); }
+.pads { display: none; gap: 10px; margin-top: 12px; }
+.pads button { flex: 1; min-height: 76px; border-radius: 16px; background: var(--night); color: var(--white); font-size: 22px; font-weight: 700; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pads button:active { background: var(--purple); }
+#play .keys { margin-bottom: 0; margin-top: 18px; }
+.keys b { display: inline-block; margin-left: 14px; padding: 2px 10px; border-radius: 6px; background: var(--night); color: var(--white); }
+@media (pointer: coarse) { .pads { display: flex; } #play .keys { display: none; } }
+
 /* ===== ABOUT ===== */
 #about { display: grid; grid-template-columns: 1.300fr 1fr; gap: 20px 56px; padding-inline: max(5vw, 18px, (100vw - 1160px) / 2); }
 #about > * { margin-inline: 0; }
@@ -145,8 +169,11 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
   /* Phone: the logo is the home button, so the word "Home" is hidden to save room */
   nav { gap: 0; padding-inline: 12px; }
   nav a { padding: 14px 6px; font-size: 14px; }
-  nav .home { display: none; }
+  nav .home, nav .extra { display: none; }
   nav .logo img { width: 36px; height: 36px; }
+}
+@media (max-width: 600px) {
+  #game { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 440px) {
   .games { grid-template-columns: 1fr; }
