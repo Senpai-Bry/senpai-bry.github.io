@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Senpai_Bry</title>
+  <meta name="claude:search" content="Homepage for the Twitch streamer Senpai_Bry, set in a rainy purple Neo-Tokyo night. Shows a countdown to the next stream, the weekly schedule, the games he plays, a short about section and his social links. A streamer website or link-in-bio page.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Senpai_Bry streams Apex Legends, Arma Reforger, Phantom Blade Zero and Fortnite on Twitch, every day of the week.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <!-- style.css controls how everything looks -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MENU ===== Each link jumps to the section with the matching id -->
+  <nav>
+    <a class="logo" href="#top">Senpai_Bry</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#games">Games</a>
+    <a href="#about">About</a>
+    <a href="#links">Links</a>
+  </nav>
+
+  <!-- ===== HERO ===== The first thing people see -->
+  <header id="top">
+    <!-- The picture is an SVG: a drawing made of code -->
+    <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1d0b45"/><stop offset=".55" stop-color="#6a2bd9"/><stop offset="1" stop-color="#d9489b"/></linearGradient>
+        <pattern id="lights" width="26" height="30" patternUnits="userSpaceOnUse"><path d="M5 6h7v9H5z" fill="#ffc7e6"/><path d="M18 19h5v6h-5z" fill="#8f5ce0"/></pattern>
+        <pattern id="drops" width="50" height="120" patternUnits="userSpaceOnUse"><path d="M34 8l-6 30M10 68l-6 30" stroke="#e9d5ff" stroke-width="1.500" opacity=".45"/></pattern>
+        <!-- One strip of buildings. It is drawn twice so it can loop. -->
+        <path id="far" d="M0 700V430h80v-70h60v90h70V330h26v-40h12v40h34v140h90v-80h84v50h60V350h76v130h90v-60h56v-50h16v50h44v90h96V390h84v110h80V420h90v60h52v220z"/>
+        <path id="near" d="M0 700V560h110v-90h110v110h80v-50l70-34 70 34v50h110V440h92v130h120v-50h110v50h80V480h104v90h100v-40h44v170z"/>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h1200v700H0z"/>
+      <circle cx="880" cy="290" r="225" fill="#ffd3ea"/>
+      <circle cx="770" cy="170" r="30" fill="#f7bcdc"/><circle cx="1010" cy="190" r="20" fill="#f7bcdc"/><circle cx="715" cy="300" r="17" fill="#f7bcdc"/>
+      <g class="far" fill="#4a1f8f"><use href="#far"/><use href="#far" x="1200"/></g>
+      <g class="near"><g fill="#220d49"><use href="#near"/><use href="#near" x="1200"/></g><g fill="url(#lights)" opacity=".7"><use href="#near" y="14"/><use href="#near" x="1200" y="14"/></g></g>
+      <!-- The hooded gamer -->
+      <g transform="translate(610 175) scale(5.400)">
+        <path d="M2 112c0-28 20-38 48-38s48 10 48 38z" fill="#170b2e"/>
+        <path d="M22 60c-3-30 10-44 28-44s31 14 28 44c-2 16-12 26-28 26S24 76 22 60z" fill="#33186a"/>
+        <path d="M50 16c18 0 31 14 28 44-2 16-12 26-28 26 12-18 14-46 0-70z" fill="#24104a"/>
+        <path d="M31 54c0-16 7-25 19-25s19 9 19 25-8 25-19 25-19-9-19-25z" fill="#a8663f"/>
+        <path d="M50 29c12 0 19 9 19 25S61 79 50 79c8-10 9-38 0-50z" fill="#8a5030"/>
+        <path d="M33 65c4 5 10 3 17 3s13 2 17-3c-2 9-8 15-17 15s-15-6-17-15z" fill="#2a1420"/>
+        <path d="M43 71h14" stroke="#c98560" stroke-width="2" stroke-linecap="round"/>
+        <path class="visor" d="M29 46h42l-4 12H54l-4-4-4 4H33z" fill="#8ff3ff"/><path d="M34 49h14l-3 3H35z" fill="#fff" opacity=".7"/>
+        <path d="M20 52C18 24 32 11 50 11s32 13 30 41" fill="none" stroke="#fbf5ff" stroke-width="4.500"/>
+        <rect x="13" y="46" width="12" height="23" rx="6" fill="#fbf5ff"/><rect x="75" y="46" width="12" height="23" rx="6" fill="#d5c4ee"/>
+        <path d="M40 84l-3 18M60 84l3 18" stroke="#ff7ac0" stroke-width="1.500" stroke-linecap="round"/>
+      </g>
+      <path class="rain" fill="url(#drops)" d="M-50 -130h1300v960H-50z"/>
+    </svg>
+
+    <div class="intro">
+      <h1>Senpai_Bry</h1>
+      <p>Gamer dad on Twitch. Apex drops, Arma missions and samurai fights with good people in chat. Pull up and get locked in.</p>
+      <a class="button" href="https://www.twitch.tv/senpai_bry">Watch on Twitch</a>
+      <!-- script.js fills in these three lines -->
+      <div class="next" id="next">
+        <span id="next-label">Next stream</span>
+        <strong id="next-clock">See the schedule</strong>
+        <span id="next-when">All times are Eastern</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SCHEDULE ===== script.js builds one column per day -->
+  <section id="schedule">
+    <h2>Live every day of the week</h2>
+    <p>All times are Eastern. Follow on Twitch to get a ping when the stream starts.</p>
+    <div id="week"></div>
+  </section>
+
+  <!-- ===== GAMES ===== To add a game, copy one <article> block and change the words -->
+  <section id="games">
+    <h2>What we play</h2>
+    <div class="games">
+      <article>
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 8a28 28 0 0 1 28 26H12A28 28 0 0 1 40 8z" fill="#ff7ac0"/><path d="M14 36l22 26M66 36L44 62M40 36v24" stroke="#fbf5ff" stroke-width="3"/><path d="M30 58h20v14H30z" fill="#8ff3ff"/></svg>
+        <h3>Apex Legends</h3><p>Hot drops, ranked grinds and questionable third parties.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="29" fill="none" stroke="#8ff3ff" stroke-width="4"/><path d="M40 4v20M40 56v20M4 40h20M56 40h20" stroke="#fbf5ff" stroke-width="4"/><path d="M40 33l7 13H33z" fill="#ff7ac0"/></svg>
+        <h3>Arma Reforger</h3><p>Slow, tactical missions with my group, Kage Company.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M70 6C62 30 44 48 24 60l-4-5C40 43 58 27 70 6z" fill="#fbf5ff"/><path d="M14 50l16 16-5 4-15-15z" fill="#ff7ac0"/><path d="M18 60l-8 12" stroke="#8ff3ff" stroke-width="6" stroke-linecap="round"/></svg>
+        <h3>Phantom Blade Zero</h3><p>Samurai mode. Clean parries, rough deaths, no excuses.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M10 66V34h16v32zM32 66V20h16v46z" fill="#8ff3ff"/><path d="M54 66V8h16v58z" fill="#ff7ac0"/><path d="M6 70h68" stroke="#fbf5ff" stroke-width="4"/></svg>
+        <h3>Fortnite</h3><p>The chill pick when the squad just wants to laugh.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <!-- "alt" describes the picture for people who can't see it -->
+    <img src="images/q50-night.jpg" width="1536" height="1024" alt="Anime drawing of Senpai_Bry driving his gray Infiniti Q50 through Tokyo at night" loading="lazy">
+    <h2>Diesel tech, dancer, developer, dad</h2>
+    <div>
+      <p>I spent 13 years working on heavy diesel trucks and toured the world as a professional dancer. These days I'm teaching myself web development and making beats in FL Studio between streams.</p>
+      <p>The stream is where it all comes together. New here? Say hi and tell us where you're watching from. Lurking is always welcome.</p>
+    </div>
+  </section>
+
+  <!-- ===== LINKS ===== To change a link, edit the address inside href="..." -->
+  <section id="links">
+    <h2>Come hang out</h2>
+    <div class="links">
+      <a href="https://www.twitch.tv/senpai_bry"><strong>Twitch</strong>Live streams</a>
+      <a href="https://www.twitch.tv/senpai_bry/clips"><strong>Clips</strong>Best moments</a>
+      <a href="https://www.tiktok.com/@senpai_bry"><strong>TikTok</strong>Short videos</a>
+      <a href="https://www.instagram.com/senpaibry"><strong>Instagram</strong>Stories and updates</a>
+      <a href="https://ko-fi.com/senpai_bry"><strong>Ko-fi</strong>Support the stream</a>
+    </div>
+  </section>
+
+  <footer>Built by Senpai_Bry. Stay legendary.</footer>
+
+  <!-- script.js runs the countdown and builds the schedule -->
+  <script src="script.js"></script>
+</body>
+</html>
