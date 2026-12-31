@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Senpai_Bry logo: pink moon, hood, headphones and glowing visor -->
+  <circle cx="50" cy="50" r="50" fill="#ff7ac0"/>
+  <path d="M50 17c23 0 34 17 32 39-1 13-5 23-11 31a50 50 0 0 1-42 0c-6-8-10-18-11-31-2-22 9-39 32-39z" fill="#170b2e"/>
+  <path d="M17 54C15 27 30 11 50 11s35 16 33 43" fill="none" stroke="#fbf5ff" stroke-width="7"/>
+  <rect x="8" y="45" width="17" height="29" rx="8" fill="#fbf5ff"/>
+  <rect x="75" y="45" width="17" height="29" rx="8" fill="#fbf5ff"/>
+  <path d="M28 43h44l-5 19H56l-6-6-6 6H33z" fill="#8ff3ff"/>
+</svg>

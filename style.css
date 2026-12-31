@@ -18,6 +18,7 @@
 /* ===== BASICS ===== */
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+#top { scroll-margin-top: 64px; }
 body {
   margin: 0;
   background: var(--night);
@@ -47,7 +48,9 @@ nav {
 }
 nav a { padding: 15px 12px; text-decoration: none; font-weight: 700; font-size: 16px; }
 nav a:hover { color: var(--pink); }
-nav .logo { margin-right: auto; padding-left: 0; font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 19px; }
+nav .logo { margin-right: auto; padding: 8px 0; }
+nav .logo img { display: block; }
+nav .logo:hover img { transform: rotate(-8deg) scale(1.08); }
 
 /* ===== HERO ===== */
 header {
@@ -150,9 +153,11 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
   .next { background: var(--purple); }
 }
 @media (max-width: 520px) {
-  nav { justify-content: space-between; }
-  nav a { padding: 14px 6px; font-size: 15px; }
-  nav .logo { display: none; }
+  /* Phone: the logo is the home button, so the word "Home" is hidden to save room */
+  nav { gap: 0; padding-inline: 12px; }
+  nav a { padding: 14px 6px; font-size: 14px; }
+  nav .home { display: none; }
+  nav .logo img { width: 36px; height: 36px; }
 }
 @media (max-width: 440px) {
   .games { grid-template-columns: 1fr; }
