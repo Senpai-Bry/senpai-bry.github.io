@@ -87,11 +87,11 @@ h1 { font-size: clamp(42px, 6.500vw, 76px); }
 /* ===== SCHEDULE ===== */
 #schedule { background: var(--blush); color: var(--night); }
 #schedule > p { margin-top: 12px; }
-#week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 36px; }
-.day { padding: 16px 12px; border-radius: 12px; background: #fff; }
-.day h3 { font-size: 18px; margin-bottom: 12px; }
-.day p { font-size: 15px; line-height: 1.35; padding: 10px 0; border-top: 2px solid var(--blush); }
-.day p strong { display: block; font-size: 16px; }
+#week { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; }
+.day { padding: 24px; border-radius: 12px; background: #fff; }
+.day h3 { font-size: 26px; margin-bottom: 12px; }
+.day p { font-size: 17px; line-height: 1.35; padding: 10px 0; border-top: 2px solid var(--blush); }
+.day p strong { display: block; font-size: 20px; }
 .day.today { background: var(--purple); color: var(--white); }   /* script.js adds "today" */
 .day.today p { border-color: #8a5be0; }
 
@@ -173,7 +173,6 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
 /* ===== SMALLER SCREENS =====
    "max-width: 960px" means: only use these rules on screens 960px or narrower. */
 @media (max-width: 960px) {
-  #week { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .games article { width: calc(50% - 14px); }
   .links, .clips { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .steps { grid-template-columns: 1fr 1fr; }
@@ -188,6 +187,9 @@ footer { padding: 28px 18px; text-align: center; font-size: 15px; }
 }
 @media (max-width: 780px) {
   nav .extra { display: none; }   /* fewer menu links when space is tight */
+}
+@media (max-width: 600px) {
+  #week { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   /* Phone: the logo is the home button, so the word "Home" is hidden to save room */

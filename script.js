@@ -6,21 +6,19 @@
 // ----- 1. YOUR SCHEDULE -----
 // This is the only part to edit when your stream times change.
 // Hours use the 24-hour clock in Eastern time: 8 is 8 AM, 14 is 2 PM, 19 is 7 PM.
-const early   = { name: "Early Grind",    start: 8,  end: 10 };
-const main    = { name: "Main Stream",    start: 14, end: 17 };
 const evening = { name: "Evening Stream", start: 19, end: 22 };
-const chill   = { name: "Weekend Chill",  start: 8,  end: 10 };
-const party   = { name: "Weekend Event",  start: 14, end: 17 };
+const weekend = { name: "Weekend Event",  start: 14, end: 17 };
 
 // The week starts on Sunday because JavaScript counts days that way.
+// Empty brackets mean a day off. To add a stream, put its name inside.
 const schedule = [
-  { day: "Sunday",    streams: [chill, party] },
-  { day: "Monday",    streams: [early, main] },
+  { day: "Sunday",    streams: [] },
+  { day: "Monday",    streams: [] },
   { day: "Tuesday",   streams: [evening] },
-  { day: "Wednesday", streams: [early, main] },
+  { day: "Wednesday", streams: [] },
   { day: "Thursday",  streams: [evening] },
-  { day: "Friday",    streams: [early, main] },
-  { day: "Saturday",  streams: [chill, party] },
+  { day: "Friday",    streams: [] },
+  { day: "Saturday",  streams: [weekend] },
 ];
 
 // ----- 2. SMALL HELPERS -----
@@ -46,9 +44,10 @@ function easternNow() {
 
 // ----- 3. BUILD THE SCHEDULE -----
 const week = document.getElementById("week");
-week.innerHTML = schedule.map(d => `
-  <div class="day">
-    <h3>${d.day.slice(0, 3)}</h3>
+// Only days with a stream get a card
+week.innerHTML = schedule.filter(d => d.streams.length).map(d => `
+  <div class="day" data-day="${d.day}">
+    <h3>${d.day}</h3>
     ${d.streams.map(s => `<p><strong>${niceHour(s.start)} to ${niceHour(s.end)}</strong>${s.name}</p>`).join("")}
   </div>`).join("");
 
@@ -58,8 +57,8 @@ const DAY = 24 * 60 * 60;   // seconds in one day
 function updateCountdown() {
   const now = easternNow();
 
-  // Highlight today's column
-  [...week.children].forEach((box, i) => box.classList.toggle("today", i === now.day));
+  // Highlight today's card
+  [...week.children].forEach(box => box.classList.toggle("today", box.dataset.day === schedule[now.day].day));
 
   // Look at today first, then each following day, until we find a stream
   for (let ahead = 0; ahead <= 7; ahead++) {
