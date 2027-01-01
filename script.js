@@ -70,6 +70,8 @@ week.innerHTML = schedule.filter(d => d.streams.length).map(d => `
 // ----- 4. THE COUNTDOWN -----
 const DAY = 24 * 60 * 60;   // seconds in one day
 
+let live = null;   // filled in by checkLive() in part 6 while the stream is on
+
 function updateCountdown() {
   const now = easternNow();
 
@@ -87,6 +89,12 @@ function updateCountdown() {
   const newsBox = document.getElementById("special");
   newsBox.textContent = news;
   newsBox.hidden = !news;
+
+  // If Twitch says the stream is on, show that instead of a countdown
+  if (live) {
+    show("Live right now", live.game, "Streaming for " + live.time);
+    return;
+  }
 
   // Look at today first, then each following day, until we find a stream
   for (let ahead = 0; ahead <= 7; ahead++) {
@@ -134,3 +142,31 @@ clipButtons.forEach(button => button.addEventListener("click", () => {
     : `https://player.twitch.tv/?channel=senpai_bry&${parent}&autoplay=false`;
   clipButtons.forEach(b => b.setAttribute("aria-pressed", b === button));
 }));
+
+// ----- 6. AM I LIVE? -----
+// Asks DecAPI, a free Twitch helper, once a minute. Nobody has to switch this on.
+// If DecAPI is down, the page just keeps showing the normal countdown.
+async function ask(what) {
+  const answer = await fetch(`https://decapi.me/twitch/${what}/senpai_bry`);
+  return answer.ok ? (await answer.text()).trim() : "";
+}
+
+async function checkLive() {
+  try {
+    const uptime = await ask("uptime");                  // "1 hour, 16 minutes, 3 seconds" or "senpai_bry is offline"
+    if (/^\d+ (day|hour|minute|second)/.test(uptime)) {
+      const game = await ask("game");
+      live = { game: game.length > 1 && game.length < 60 ? game : "On Twitch", time: uptime.replace(/, \d+ seconds?$/, "") };
+    } else {
+      live = null;
+    }
+  } catch {
+    live = null;
+  }
+  document.getElementById("next").classList.toggle("live", Boolean(live));
+  document.getElementById("watch-button").textContent = live ? "Watch Me Live" : "Watch on Twitch";
+  updateCountdown();
+}
+
+checkLive();
+setInterval(checkLive, 60 * 1000);

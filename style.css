@@ -72,6 +72,13 @@ h1 { font-size: clamp(42px, 6.500vw, 76px); }
 .next { display: grid; width: fit-content; margin-top: 28px; padding: 16px 22px; border-radius: 14px; background: var(--night); }
 .next strong { font: 400 30px/1.25 "Dela Gothic One", sans-serif; color: var(--blush); font-variant-numeric: tabular-nums; }
 
+/* script.js adds "live" to the box while the stream is on */
+.next.live { background: var(--pink); color: var(--night); }
+.next.live strong { color: var(--night); }
+.next.live #next-label { font-weight: 700; }
+.next.live #next-label::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: #d3104c; animation: blink 1.400s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
 /* Moving parts of the picture */
 .far  { animation: slide 120s linear infinite; }
 .near { animation: slide 60s linear infinite; }
